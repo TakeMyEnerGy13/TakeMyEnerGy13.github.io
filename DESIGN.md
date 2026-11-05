@@ -1,5 +1,14 @@
 # Portfolio visual direction
 
+## Resume page
+
+- `resume.html` is a separate resume page, linked from the desktop and mobile header. It reuses the black palette, local Instrument Serif/Inter fonts and violet CTA treatment.
+- The hero pairs the role and name with a procedural metallic gyroscope: three smooth rings, a polished violet core, a soft violet halo and drifting particles. The core casts local violet light onto the inward-facing ring surfaces. Drag and arrow keys rotate it; Home restores the view. Rendering pauses offscreen, on hidden tabs and for reduced motion, with a CSS fallback when WebGL is unavailable.
+- Experience uses the homepage’s continuous charcoal panel, clear company/role headings, duration pills and concise task lists. Body text is 18px on desktop and 16px on mobile; tiny technology summaries under jobs are removed. Experience, skills, selected projects and education remain readable without JavaScript. Desktop section navigation is sticky; mobile content uses one column. RU/EN shares the homepage language preference.
+- Content is based on the supplied resume PDF and previously confirmed portfolio descriptions. Exact employment dates are shown where supplied; no total tenure is inferred from the conflicting totals in the PDF. The original Russian PDF is downloadable; a separate print stylesheet provides a light text layout.
+
+## Main page
+
 Based on the user-provided `DESIGN (4).md`, https://resend.com/, and the supplied Wise composition reference. The user's request takes precedence over recommendations in the attached style document.
 
 - Pure black canvas, white headings, muted gray copy, 1px graphite borders.
