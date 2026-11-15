@@ -23,6 +23,18 @@ const projects = {
     stack: 'HTML / CSS / JavaScript / WebGL / GSAP',
     links: [{ label: 'Открыть сайт', url: 'https://takemyenergy13.github.io/' }, { label: 'Код на GitHub', url: 'https://github.com/TakeMyEnerGy13/TakeMyEnerGy13.github.io' }]
   },
+  orgboard: {
+    name: 'OrgBoard', title: 'OrgBoard',
+    image: './assets/site-orgboard.webp', alt: 'OrgBoard. Организационная схема с карточками руководителей и их команд.',
+    summary: 'Со схемы компании можно перейти в отдельный отдел или открыть карточку роли. В ней видно, кто занимает должность и за какие результаты отвечает.',
+    features: [
+      'Переход от руководителя к его команде.',
+      'Добавление ролей и назначение сотрудников на свободные позиции.',
+      'Личные и командные показатели, цели и отметки о том, что требует внимания.'
+    ],
+    stack: 'HTML / CSS / JavaScript',
+    links: [{ label: 'Открыть сайт', url: 'https://orgboard-design-tool.vercel.app/' }]
+  },
   hrum: {
     name: 'ХРУМ', title: 'ХРУМ',
     image: './assets/site-hrum.webp', alt: 'Сайт ХРУМ: оранжевый персонаж и заголовок «Заведи привычку»',
