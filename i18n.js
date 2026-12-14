@@ -58,7 +58,6 @@ const translations = {
   "Открыть сайт Проотдых": "Visit Prootdyh",
   "Сайт Проотдых: фиолетовый первый экран с предложением подобрать тур": "Prootdyh website: a purple hero section offering help choosing a trip",
   "Привет, я Артём. Разрабатываю AI-агентов, Telegram-ботов и веб-приложения на Python и TypeScript. Работаю с LLM, RAG и автоматизацией. Я также дизайнер: продумываю визуальный стиль и интерфейсы, уделяю внимание типографике, композиции и деталям.": "Hi, I’m Artyom. I build AI agents, Telegram bots and web applications with Python and TypeScript. I work with LLMs, RAG and automation. I’m also a designer: I shape visual identities and interfaces, paying attention to typography, composition and detail.",
-  "Сегодня возможностей пробовать больше, чем когда-либо, а цена бездействия слишком высока, чтобы ждать идеального момента. Пробуй, хватай, грызи, борись, действуй!": "There are more opportunities to try things than ever, and the cost of inaction is too high to wait for the perfect moment. Try, seize, dig in, fight, act!",
   "3D-двигатель. Перетаскивайте для вращения или используйте клавиши со стрелками.": "3D engine. Drag to rotate or use the arrow keys.",
   "Личный принцип": "Personal philosophy",
   "Фриланс": "Freelance",
