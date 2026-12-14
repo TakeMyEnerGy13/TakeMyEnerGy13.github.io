@@ -2,11 +2,14 @@ import { createPortalScene } from './portal-scene.js';
 import { createHelmetScene } from './helmet-scene.js';
 import { initializeLanguage, translate } from './i18n.js';
 import { createEngineScene } from './engine-scene.js';
-import { createEnergyScene } from './scene.js?v=20261030-fireflies';
+import { createEnergyScene } from './scene.js?v=20261214-star';
+import { createShootingStar } from './hero-star.js';
 import { createVibeSection } from './vibe.js';
 
 const canvas = document.querySelector('#energy-scene');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const starLight = new Float32Array(2);
+document.fonts.ready.then(() => createShootingStar(document.querySelector('#hero-title'), reducedMotion, starLight));
 let paused = reducedMotion.matches;
 let scene;
 let engineScene;
@@ -18,7 +21,7 @@ try { engineScene = createEngineScene(document.querySelector('#engine-scene'), p
 try { createVibeSection(document.querySelector('#vibe')); } catch (error) { console.warn('Vibe section unavailable.', error); }
 async function initializeScene() {
   try {
-    scene = await createEnergyScene(canvas, paused);
+    scene = await createEnergyScene(canvas, paused, starLight);
     scene.setPaused(paused);
     canvas.parentElement.classList.add('ready');
   } catch (error) {

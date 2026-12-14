@@ -13,6 +13,7 @@ precision highp float;
 uniform sampler2D uEarth; uniform sampler2D uNight; uniform sampler2D uNormal;
 uniform mat3 uRotation; uniform float uKind; uniform vec3 uColor;
 uniform vec3 uLogoPositions[4]; uniform vec3 uLogoColors[4];
+uniform vec2 uStarLight;
 varying vec3 vPosition; varying vec3 vNormal; varying vec3 vLocal; varying vec2 vUV;
 void main(){
  vec3 n=normalize(vNormal),view=normalize(vec3(0.,0.,10.)-vPosition),light=normalize(vec3(-.8,1.,1.3));
@@ -34,6 +35,11 @@ void main(){
   float ocean=smoothstep(.015,.10,land.b-land.r);
   color+=vec3(.24,.37,.5)*pow(max(dot(reflect(-light,n),view),0.),65.)*ocean*.45;
   color+=vec3(.12,.25,.47)*pow(1.-facing,4.)*(.2+day*.8);
+  if(uStarLight.y>0.){
+   vec3 starDir=normalize(vec3(uStarLight.x*1.35,1.,-.12));
+   float glint=pow(max(dot(n,starDir),0.),10.)*pow(1.-facing,1.8);
+   color+=vec3(.28,.48,.94)*glint*uStarLight.y;
+  }
   // Surface lighting follows the actual moving emitters, not screen-space particles.
   for(int i=0;i<4;i++){
    vec3 offset=uLogoPositions[i]-vPosition;
@@ -157,7 +163,7 @@ function particles(seed){
  }return new Float32Array(values);
 }
 
-export async function createEnergyScene(canvas,initiallyPaused=false){
+export async function createEnergyScene(canvas,initiallyPaused=false,starLight=new Float32Array(2)){
  // Composite additive light against the Hero's black background inside WebGL.
  const gl=canvas.getContext('webgl',{alpha:false,antialias:true,stencil:true,powerPreference:'low-power',premultipliedAlpha:false});
  if(!gl)throw new Error('WebGL is not supported');
@@ -191,7 +197,7 @@ export async function createEnergyScene(canvas,initiallyPaused=false){
  }
  function initialize(){
   mainProgram=program(vertexSource,fragmentSource);particleProgram=program(particleVertex,particleFragment);
-  mainUniforms=uniforms(mainProgram,['uRotation','uPosition','uScale','uAspect','uKind','uColor','uEarth','uNight','uNormal','uLogoPositions[0]','uLogoColors[0]']);
+  mainUniforms=uniforms(mainProgram,['uRotation','uPosition','uScale','uAspect','uKind','uColor','uEarth','uNight','uNormal','uLogoPositions[0]','uLogoColors[0]','uStarLight']);
   particleUniforms=uniforms(particleProgram,['uPosition','uTime','uAspect','uRatio','uBreeze','uColor','uPlanet','uViewport']);
   mainAttributes=['aPosition','aNormal','aUV'].map(n=>gl.getAttribLocation(mainProgram,n));particleAttributes=['aPosition','aNormal'].map(n=>gl.getAttribLocation(particleProgram,n));
   globe=buffer(globeData,8);brandMeshes=brands.map(b=>buffer(b.data,8));clouds=particleData.map(d=>buffer(d,6));
@@ -225,6 +231,7 @@ export async function createEnergyScene(canvas,initiallyPaused=false){
   // Move each logo, its particle cloud and surface lighting together.
   const logoPositions=positions().map((p,i)=>[p[0]+hover[i].x*.10,p[1]-hover[i].y*.10,p[2]]);
   gl.uniform3fv(mainUniforms['uLogoPositions[0]'],new Float32Array(logoPositions.flat()));
+  gl.uniform2fv(mainUniforms.uStarLight,starLight);
   // Depth testing occludes only particles physically behind the planet.
   gl.disable(gl.STENCIL_TEST);
   drawMesh(globe,earthPosition,earthScale,earthRotation,0);
