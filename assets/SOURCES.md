@@ -38,3 +38,4 @@ The collection's MIT license is included in `LobeIcons-LICENSE.txt`. Trademarks 
 - company-creativity.png: company logo supplied by the user. company-whiterock.png: supplied WhiteRock logo edited with imagegen to use a lighter blue background.
 
 - company-tvaity.png: Tvaity logo supplied by the user. freelance-emoji.png: supplied emoji isolated on transparent alpha with imagegen.
+- company-x5-tech.svg: X5 Tech logo from https://x5.tech/images/logo.svg
