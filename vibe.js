@@ -13,15 +13,19 @@ export function createVibeSection(section) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const coarse = window.matchMedia('(hover: none), (pointer: coarse)');
 
-  const images = FRAMES.map((name) => {
+  const images = FRAMES.map(() => {
     const img = document.createElement('img');
-    img.src = `./assets/bliss/${name}.png`;
     img.alt = '';
     img.decoding = 'async';
     img.loading = 'lazy';
     trail.append(img);
     return img;
   });
+  const loadFrames = () => {
+    images.forEach((img, i) => { img.src = `./assets/bliss/${FRAMES[i]}.png`; });
+  };
+  if (reduced.matches) reduced.addEventListener('change', loadFrames, { once: true });
+  else loadFrames();
   gsap.set(images, { xPercent: -50, yPercent: -50 });
 
   let index = 0;
@@ -172,6 +176,7 @@ export function createVibeSection(section) {
     revealAnimation?.kill();
     split?.revert();
     reduced.removeEventListener('change', onPreferencesChange);
+    reduced.removeEventListener('change', loadFrames);
     coarse.removeEventListener('change', onPreferencesChange);
     document.removeEventListener('visibilitychange', onVisibilityChange);
     images.forEach((img) => img.remove());

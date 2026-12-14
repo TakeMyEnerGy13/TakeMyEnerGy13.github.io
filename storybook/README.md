@@ -4,16 +4,15 @@
 
 ## Запуск
 
-Node.js 18 или новее. Установка зависимостей и сборка не нужны.
+Node.js 18 или новее. Установка зависимостей и сборка не нужны. Выполните команду из корня репозитория.
 
 ```powershell
-cd "C:\Users\Тёма\Documents\ChatGPT\Main portfolio\storybook"
-npm start
+npm --prefix storybook start
 ```
 
-Открыть http://127.0.0.1:4181/. Переменная `PORT` меняет порт. `npm run check` проверяет синтаксис JavaScript.
+Откройте [локальную страницу](http://127.0.0.1:4181/). Переменная `PORT` меняет порт. Команда `npm --prefix storybook run check` проверяет синтаксис JavaScript.
 
-Для статического хостинга достаточно `index.html`, `style.css`, `app.js` и папки `assets/`. Пути относительные и поддерживают подкаталог. Внешних runtime-зависимостей нет. Публикация не выполнялась.
+Страница опубликована на [GitHub Pages](https://takemyenergy13.github.io/storybook/). Для статического хостинга достаточно `index.html`, `style.css`, `app.js` и папки `assets/`. Пути относительные и поддерживают подкаталог.
 
 ## Редактирование
 
