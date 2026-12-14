@@ -63,6 +63,8 @@ const translations = {
   "Фриланс": "Freelance",
   "Самостоятельная практика": "Independent work",
   "6 месяцев": "6 months",
+  "Аналитика проблем": "Problem Analytics",
+  "Работаю в группе аналитики проблем X5 Tech.": "I work on the Problem Analytics team at X5 Tech.",
   "Творчество чувств": "Tvorchestvo Chuvstv",
   "Онлайн-школа": "Online school",
   "9 месяцев": "9 months",
@@ -77,6 +79,7 @@ const translations = {
   "TakeMyEnerGy — разработчик и AI-энтузиаст. AI-агенты, Telegram-боты и веб-приложения: от идеи до работающей системы.": "TakeMyEnerGy — developer and AI enthusiast. AI agents, Telegram bots and web apps: from idea to working system.",
   "AI-агенты, боты и веб-приложения. Избранные проекты, навыки и контакты.": "AI agents, bots and web applications. Selected projects, skills and contact details.",
   "Подробнее об опыте: Фриланс": "Experience details: Freelance",
+  "Подробнее об опыте: X5 Tech": "Experience details: X5 Tech",
   "Подробнее об опыте: Творчество чувств": "Experience details: Tvorchestvo Chuvstv",
   "Подробнее об опыте: WhiteRock Agency": "Experience details: WhiteRock Agency",
   "Подробнее об опыте: Tvaity": "Experience details: Tvaity"
