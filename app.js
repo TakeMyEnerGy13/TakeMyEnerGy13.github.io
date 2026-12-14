@@ -4,7 +4,7 @@ import { initializeLanguage, translate } from './i18n.js';
 import { createEngineScene } from './engine-scene.js';
 import { createEnergyScene } from './scene.js?v=20261214-star';
 import { createShootingStar } from './hero-star.js';
-import { createVibeSection } from './vibe.js';
+import { createVibeSection } from './vibe.js?v=20261214-images';
 
 const canvas = document.querySelector('#energy-scene');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -157,7 +157,7 @@ const hideCompanyPointer = () => {
   activeCompanyRow = undefined;
   companyPointer.classList.remove('is-visible');
 };
-for (const row of document.querySelectorAll('[data-company-logo]')) {
+function setupCompanyPointer(row) {
   const artwork = new Image();
   artwork.src = row.dataset.companyLogo;
   row.addEventListener('pointermove', (event) => {
@@ -176,6 +176,23 @@ for (const row of document.querySelectorAll('[data-company-logo]')) {
     companyPointer.classList.add('is-visible');
   });
   row.addEventListener('pointerleave', hideCompanyPointer);
+}
+function prepareCompanyPointers() {
+  if (!finePointer.matches) {
+    finePointer.addEventListener('change', prepareCompanyPointers, { once: true });
+    return;
+  }
+  for (const row of document.querySelectorAll('[data-company-logo]')) setupCompanyPointer(row);
+}
+if ('IntersectionObserver' in window) {
+  const companyObserver = new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    prepareCompanyPointers();
+  }, { rootMargin: '600px 0px' });
+  companyObserver.observe(document.querySelector('#experience'));
+} else {
+  prepareCompanyPointers();
 }
 window.addEventListener('scroll', hideCompanyPointer, { passive: true });
 window.addEventListener('blur', hideCompanyPointer);
