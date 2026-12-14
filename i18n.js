@@ -67,7 +67,6 @@ const translations = {
   "Онлайн-школа": "Online school",
   "9 месяцев": "9 months",
   "Маркетинговое агентство": "Marketing agency",
-  "2 месяца": "2 months",
   "Проект": "Project",
   "4 месяца": "4 months",
   "Fullstack-разработчик": "Full-stack Developer",
